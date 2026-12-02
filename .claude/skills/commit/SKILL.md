@@ -1,9 +1,9 @@
 ---
 name: commit
-description: Commit the currently staged changes with a short, accurate message. Reads the staged diff, writes a 5 to 8 word subject and a description of at most 20 words, then runs git commit. Only runs when the user types /commit. Never stages files, pushes, or amends.
+description: Commit the currently staged changes with a short, accurate message. Reads the staged diff, writes a 5 to 8 word subject and a description of at most 20 words, then runs git commit on the current branch (including main). Only runs when the user types /commit. Never stages files, creates branches, pushes, or amends.
 disable-model-invocation: true
-allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git rev-parse:*), Bash(git switch:*), Bash(git commit:*)
-argument-hint: "[optional hint about what to emphasise, or 'here' to commit on the current branch]"
+allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git rev-parse:*), Bash(git commit:*)
+argument-hint: "[optional hint about what to emphasise]"
 ---
 
 # /commit
@@ -25,9 +25,7 @@ Commit what is **already staged**, with a message that is short and true to the 
 2. **Read the staged diff.** Run `git diff --staged`. If it is very large, read it file by file with `git diff --staged -- <path>` and rely on `--stat` for the overview. Summarise the **intent** (one logical change) rather than listing files.
 3. **Safety check.** If the staged diff adds likely secrets or credentials (`.env`, private keys, tokens, passwords, `credentials.json`, `.claude/settings.local.json`), **stop and warn**. Do not commit. Name the file and line.
 4. **One logical change?** If the staged set clearly mixes unrelated changes, still commit (the user chose what to stage) but make the subject reflect the dominant change, and add a one-line note afterwards suggesting a split next time.
-5. **Branch check.** Run `git branch --show-current` and `git rev-parse --verify HEAD`.
-   - If the current branch is `main` or `master` **and it already has commits**, create and switch to a branch first, unless the user passed `here`: `git switch -c <kebab-case-slug-from-subject>` (max 5 words). Tell the user which branch you created.
-   - If the branch has no commits yet (first commit) or the user passed `here`, commit on the current branch.
+5. **Branch.** Run `git branch --show-current`. Commit on the **current branch**, including `main` or `master`. **Never create or switch branches.** If HEAD is detached (the branch name is empty), stop and tell the user.
 6. **Write the message** using the rules above. If the user passed a hint in the arguments, let it steer emphasis, but keep to the limits.
 7. **Commit** using a heredoc so quoting is safe:
    ```bash
@@ -39,7 +37,7 @@ Commit what is **already staged**, with a message that is short and true to the 
    <Co-Authored-By trailer, only if the session context specifies one>
    EOF
    ```
-   - Never use `git add`, `git commit -a`, `--amend`, `--no-verify`, or `git push`.
+   - Never use `git add`, `git commit -a`, `--amend`, `--no-verify`, `git push`, `git switch`, or `git checkout -b`.
    - If a pre-commit hook fails, report the failure, fix the cause if it is obviously within the staged change, re-stage nothing yourself, and ask the user before retrying. Do not bypass hooks.
 8. **Report.** Show `git log -1 --stat` (short), then say in one or two lines: the subject, the description, the branch, and whether anything is left unstaged.
 
@@ -54,5 +52,6 @@ Commit what is **already staged**, with a message that is short and true to the 
 
 ## Notes
 - This skill commits only what is staged. If the user wants everything committed, they stage it first.
+- It always commits on the **current branch**, including `main`. It never creates or switches branches.
 - It never pushes. Pushing and opening a pull request are separate, explicit requests.
 - It is invoked only by the user typing `/commit` (automatic model invocation is disabled on purpose, because committing is an action with lasting effect).
