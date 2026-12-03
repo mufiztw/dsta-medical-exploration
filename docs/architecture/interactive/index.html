@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACES 4 architecture explorer</title>
+  <meta name="description" content="Interactive d3 views of the PACES 4 architecture pack: diagrams, flows, data models, decisions, risks and traceability.">
+  <script>
+    /* apply a saved theme before first paint; storage may be blocked, so guard it */
+    try { var m = /[?&]theme=(light|dark)/.exec(location.search); var t = m ? m[1] : localStorage.getItem("arch-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">PACES 4 architecture explorer</span>
+    <span class="sub">Interactive views of docs/architecture. Hypotheses until confirmed by the Authority.</span>
+    <span class="spacer"></span>
+    <span class="pill" id="baseline"></span>
+    <button class="btn" id="theme" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+  </header>
+  <div class="shell">
+    <nav class="nav" id="nav" aria-label="Views"></nav>
+    <main id="view" tabindex="-1" aria-live="polite"></main>
+  </div>
+  <noscript><p style="padding:24px">This explorer needs JavaScript. The same content is in docs/architecture as Markdown.</p></noscript>
+
+  <script src="assets/js/vendor/d3.v7.9.0.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/graph.js"></script>
+  <script src="assets/js/views/overview.js"></script>
+  <script src="assets/js/views/architecture.js"></script>
+  <script src="assets/js/views/flows.js"></script>
+  <script src="assets/js/views/erd.js"></script>
+  <script src="assets/js/views/states.js"></script>
+  <script src="assets/js/views/adrs.js"></script>
+  <script src="assets/js/views/risks.js"></script>
+  <script src="assets/js/views/trace.js"></script>
+  <script src="assets/js/views/calc.js"></script>
+  <script src="assets/js/views/drivers.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

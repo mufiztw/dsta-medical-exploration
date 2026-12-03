@@ -111,6 +111,7 @@ For stateful objects named in the requirements (e.g. MSI outcome and approval, P
 - A changed decision gets a **new ADR that supersedes** the old one. Do not rewrite accepted ADRs.
 - Update the baseline in README, and add a short **change log** (what changed since the previous baseline and why).
 - If a requirements file changed, list affected artefacts explicitly.
+- If `docs/architecture/interactive/` exists, rebuild its data with `python3 docs/architecture/interactive/tools/build_data.py` and run `python3 docs/architecture/interactive/tools/smoke_test.py`. The build fails when the parsed counts no longer match the documents, which tells you a document changed shape.
 
 ## Quality gate (check before finishing)
 - [ ] Every artefact in scope exists and is linked from the README.
